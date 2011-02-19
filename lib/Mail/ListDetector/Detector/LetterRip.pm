@@ -76,8 +76,6 @@ mailing list, or C<undef>.
 
 No known bugs.
 
-=head1 NOTES
-
 =head1 AUTHOR
 
 Matthew Walker - matthew@walker.wattle.id.au,
