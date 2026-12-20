@@ -81,3 +81,6 @@ Revision history for Perl extension Mail::ListDetector.
   - Fall back to List-ID when Sender and X-BeenThere do not identify
     a Mailman list. Adapted from Peter Oliver's patch and regression test
     in mavit/mail-listdetector commit de9367df4d5463212326b197272c94de1c3df889.
+  - Preserve the parsed posting address when Mailman's List-ID fallback
+    encounters a mailto URL with a query string.
+  - Exclude untracked files from distribution archives.

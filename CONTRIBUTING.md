@@ -27,6 +27,11 @@ Keep author credits in the source POD and `AUTHORS`.
 
 ## Packaging
 
+Build from a Git checkout. The Git::GatherDir plugin gathers tracked
+files using their working tree contents. Stage new modules and tests
+with `git add` before building. Untracked files are excluded. Use a
+clean checkout for a release. CPAN users do not need Git or Dist::Zilla.
+
 The version comes from `lib/Mail/ListDetector.pm`. Edit `dist.ini` for
 prerequisites and package metadata. The build generates `Makefile.PL`,
 `META.json`, `META.yml` and `MANIFEST` in the distribution directory.

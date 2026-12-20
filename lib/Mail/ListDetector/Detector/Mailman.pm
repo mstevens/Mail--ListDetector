@@ -60,6 +60,9 @@ sub match {
   }
   $list->listsoftware("GNU Mailman version $version");
 
+  # RFC2919 already parsed the mailto address without its query string.
+  return $list if defined $list->posting_address;
+
   my $posting_address;
   my $list_post = Email::Abstract->get_header($message, 'List-Post');
   if (defined $list_post) {

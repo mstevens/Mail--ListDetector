@@ -1,7 +1,7 @@
 #!/usr/bin/perl -w
 
 use strict;
-use Test::More tests => 19;
+use Test::More tests => 22;
 use Mail::Internet;
 use Mail::ListDetector;
 use Mail::ListDetector::Detector::Mailman;
@@ -32,6 +32,13 @@ ok(defined $list, 'List-ID identifies the list without Sender or X-BeenThere');
 is($list->listname, 'templates.template-toolkit.org', 'full List-ID is the name');
 is($list->listsoftware, 'GNU Mailman version 2.0rc1', 'keeps Mailman version');
 is($list->posting_address, 'templates@template-toolkit.org', 'keeps List-Post');
+
+$mail->head->replace('List-Post', '<mailto:templates@template-toolkit.org?subject=hello>');
+$list = Mail::ListDetector->new($mail);
+is($list->posting_address, 'templates@template-toolkit.org', 'List-ID fallback excludes the mailto query');
+is($list->listname, 'templates.template-toolkit.org', 'query preserves List-ID');
+is($list->listsoftware, 'GNU Mailman version 2.0rc1', 'query preserves Mailman version');
+$mail->head->replace('List-Post', '<mailto:templates@template-toolkit.org>');
 
 $mail->head->add('Sender', 'writer@example.org');
 $list = Mail::ListDetector->new($mail);
