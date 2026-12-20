@@ -155,7 +155,7 @@ types.
 
 =item *
 
-Michael Stevens - michael@etla.org.
+Michael Stevens - mstevens@mstevens.org.
 
 =item *
 

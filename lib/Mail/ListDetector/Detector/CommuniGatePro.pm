@@ -86,7 +86,7 @@ No known bugs.
 =head1 AUTHOR
 
 Matthew Walker - matthew@walker.wattle.id.au,
-Michael Stevens - michael@etla.org,
+Michael Stevens - mstevens@mstevens.org,
 Peter Oliver - p.d.oliver@mavit.freeserve.co.uk.
 Tatsuhiko Miyagawa E<lt>miyagawa@bulknews.netE<gt>
 

@@ -15,7 +15,7 @@ WriteMakefile(
     'dist' => { 'COMPRESS' => 'gzip -9f',
                 'SUFFIX'   => 'gz',
     },
-    'AUTHOR'        => 'Michael Stevens <michael@etla.org>',
+    'AUTHOR'        => 'Michael Stevens <mstevens@mstevens.org>',
     'ABSTRACT'      => 'Mailing list message detector',
     'LICENSE'	    => 'perl',
 );
