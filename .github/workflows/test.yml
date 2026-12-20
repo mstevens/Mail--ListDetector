@@ -17,6 +17,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Trust the mounted checkout for Git::GatherDir
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - name: Install build, runtime and author dependencies
         id: deps
         run: |
