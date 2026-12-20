@@ -78,3 +78,6 @@ Revision history for Perl extension Mail::ListDetector.
   - Generate the full Perl 5 license and add copyright and license
     information to each module's documentation.
   - Generate the CPAN and GitHub READMEs from the main module POD.
+  - Fall back to List-ID when Sender and X-BeenThere do not identify
+    a Mailman list. Adapted from Peter Oliver's patch and regression test
+    in mavit/mail-listdetector commit de9367df4d5463212326b197272c94de1c3df889.

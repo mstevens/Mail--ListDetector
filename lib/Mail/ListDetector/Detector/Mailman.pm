@@ -5,6 +5,7 @@ use warnings;
 
 use base qw(Mail::ListDetector::Detector::Base);
 use Mail::ListDetector::List;
+use Mail::ListDetector::Detector::RFC2919;
 use Carp;
 
 sub DEBUG { 0 }
@@ -21,14 +22,11 @@ sub match {
     print "Returning undef - couldn't find mailman version - $version\n" if DEBUG;
     return undef;
   }
-  print "Mailman version $version\n" if DEBUG
-  my $list;
-  $list = new Mail::ListDetector::List;
-  $list->listsoftware("GNU Mailman version $version");
+  print "Mailman version $version\n" if DEBUG;
+  my $list = Mail::ListDetector::List->new;
 
   my $sender = Email::Abstract->get_header($message, 'Sender');
   print "Sender is $sender\n" if DEBUG && defined $sender;
-  # return undef unless defined $sender;
   my $poss_posting_address;
 
   if (defined $sender) {
@@ -45,17 +43,22 @@ sub match {
 		print "Listname is $3\n" if DEBUG;
 		print "Possible posting address is $poss_posting_address\n" if DEBUG;
 	}
-  } else {
-		# fallback way to guess posting address and list name.
-		my $beenthere = Email::Abstract->get_header($message, 'X-BeenThere');
-		return undef unless defined $beenthere;
-		print "X-BeenThere is $beenthere\n" if DEBUG;
-		$poss_posting_address = $beenthere;
-		chomp $poss_posting_address;
-		if ($beenthere =~ /^([^@]+)\@/) {
-			$list->listname($1);
-		}
   }
+
+  unless (defined $list->listname) {
+    my $beenthere = Email::Abstract->get_header($message, 'X-BeenThere');
+    if (defined $beenthere && $beenthere =~ /^([^@\s]+)\@[^@\s]+$/) {
+      $list->listname($1);
+      chomp $beenthere;
+      $poss_posting_address = $beenthere;
+    }
+  }
+
+  unless (defined $list->listname) {
+    $list = Mail::ListDetector::Detector::RFC2919->new->match($message)
+      or return undef;
+  }
+  $list->listsoftware("GNU Mailman version $version");
 
   my $posting_address;
   my $list_post = Email::Abstract->get_header($message, 'List-Post');
@@ -109,9 +112,11 @@ mailing list, or C<undef>.
 
 No known bugs.
 
-=head1 AUTHOR
+=head1 AUTHORS
 
 Michael Stevens - mstevens@mstevens.org.
+
+Peter Oliver contributed the List-ID fallback and its regression test.
 
 =cut
 
