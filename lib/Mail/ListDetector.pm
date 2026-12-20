@@ -108,7 +108,7 @@ Unpack the CPAN archive and run these commands in its top directory.
   make install
 
 Only builds from Git require Dist::Zilla. See
-L<CONTRIBUTING.md|https://github.com/mstevens/Mail--ListDetector/blob/master/CONTRIBUTING.md>
+L<CONTRIBUTING.md|https://github.com/mstevens/Mail--ListDetector/blob/main/CONTRIBUTING.md>
 for instructions.
 
 =head1 DESCRIPTION
