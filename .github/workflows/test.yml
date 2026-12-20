@@ -1,0 +1,45 @@
+name: Perl tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # File::Find::Object 0.3.9 fails to enumerate files locally on Perl 5.44.
+    container: perl:5.42
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install build, runtime and author dependencies
+        id: deps
+        run: |
+          perl -v
+          cpanm Dist::Zilla Pod::Markdown
+          dzil authordeps --missing | xargs -r cpanm
+          dzil listdeps --author --missing | xargs -r cpanm
+          # The POD tests otherwise skip when their dependencies cannot load.
+          perl -e 'use Test::Pod 1.00;'
+          perl -e 'use Test::Pod::Coverage 1.00;'
+          perl -e 'require Test::Kwalitee'
+
+      - name: Test the unpacked CPAN distribution
+        run: |
+          dzil build
+          dist=$(mktemp -d)
+          tar -xzf Mail-ListDetector-*.tar.gz -C "$dist" --strip-components=1
+          cd "$dist"
+          perl Makefile.PL
+          make
+          make test
+
+      - name: Run author and release tests including Test::Kwalitee
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: dzil test --release
