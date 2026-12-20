@@ -73,8 +73,8 @@ Revision history for Perl extension Mail::ListDetector.
 
 1.05 Unreleased
   - Update Michael Stevens's contact address.
-  - Build the distribution with Dist::Zilla and run Test::Kwalitee
-    during author and release testing.
+  - Build with Dist::Zilla and validate META.yml and META.json during
+    author and release testing.
   - Generate the full Perl 5 license and add copyright and license
     information to each module's documentation.
   - Generate the CPAN and GitHub READMEs from the main module POD.

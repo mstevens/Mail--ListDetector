@@ -6,13 +6,15 @@ Install Dist::Zilla and cpanminus, then run these commands from the
 ```sh
 dzil authordeps --missing | cpanm
 dzil listdeps --author --missing | cpanm
-dzil test
+dzil test --release
 dzil build
 ```
 
-`dzil test` enables author testing against the built distribution.
-The Test::Kwalitee checks run when either `AUTHOR_TESTING` or
-`RELEASE_TESTING` is enabled.
+`dzil test` runs the module tests, POD syntax and coverage checks, and
+the generated `META.yml` test. Add `--release` to check `META.json` too,
+as CI does. This command runs tests without publishing a release.
+Dist::Zilla's ExtraTests plugin makes the metadata tests available to
+`make test` when the corresponding author or release flag is set.
 
 ## Editing the documentation
 

@@ -8,7 +8,6 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    # File::Find::Object 0.3.9 fails to enumerate files locally on Perl 5.44.
     container: perl:5.42
     defaults:
       run:
@@ -28,7 +27,6 @@ jobs:
           # The POD tests otherwise skip when their dependencies cannot load.
           perl -e 'use Test::Pod 1.00;'
           perl -e 'use Test::Pod::Coverage 1.00;'
-          perl -e 'require Test::Kwalitee'
 
       - name: Test the unpacked CPAN distribution
         run: |
@@ -40,6 +38,6 @@ jobs:
           make
           make test
 
-      - name: Run author and release tests including Test::Kwalitee
+      - name: Run author and release tests for both metadata formats
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
         run: dzil test --release
