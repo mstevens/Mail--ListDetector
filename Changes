@@ -70,3 +70,11 @@ Revision history for Perl extension Mail::ListDetector.
 
 1.04 19 Feb 2011
   - Fix pod warnings.
+
+1.05 Unreleased
+  - Update Michael Stevens's contact address.
+  - Build the distribution with Dist::Zilla and run Test::Kwalitee
+    during author and release testing.
+  - Generate the full Perl 5 license and add copyright and license
+    information to each module's documentation.
+  - Generate the CPAN and GitHub READMEs from the main module POD.

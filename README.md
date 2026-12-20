@@ -1,0 +1,113 @@
+# NAME
+
+Mail::ListDetector - Perl extension for detecting mailing list messages
+
+# SYNOPSIS
+
+    use Mail::Internet;
+    use Mail::ListDetector;
+
+    my $message = Mail::Internet->new(\*STDIN);
+    my $list = Mail::ListDetector->new($message);
+    if (defined $list) {
+        print $list->listname, "\n";
+    }
+
+For a complete example that also prints the list software and posting
+address, pass a raw email message to `examples/sample.pl` on standard input.
+
+    perl examples/sample.pl < message.eml
+
+# INSTALLATION
+
+Unpack the CPAN archive and run these commands in its top directory.
+
+    perl Makefile.PL
+    make
+    make test
+    make install
+
+Only builds from Git require Dist::Zilla. See
+[CONTRIBUTING.md](https://github.com/mstevens/Mail--ListDetector/blob/master/CONTRIBUTING.md)
+for instructions.
+
+# DESCRIPTION
+
+This module analyzes mail objects in any of the classes handled by
+[Email::Abstract](https://metacpan.org/pod/Email%3A%3AAbstract). It returns a Mail::ListDetector::List object
+representing the mailing list, or `undef` if no list is detected.
+The API is still experimental and may change.
+
+The RFC2369 mailing list detector is also capable of matching some
+Mailman and Ezmlm messages. It is deliberately checked last to allow
+the more specific Mailman and Ezmlm parsing to happen first, and more
+accurately identify the type of mailing list involved.
+
+# METHODS
+
+## new
+
+This method is the core of the module. Pass it a mail object, it will
+either return a Mail::ListDetector::List object that describes the
+mailing list that the message was posted to, or `undef` if it appears
+not to have been a mailing list post.
+
+## register\_plugin($plugin\_name)
+
+Registers a new plugin module that might recognise lists. Should
+be a subclass of Mail::ListDetector::Detector::Base, and provide
+the same interface as the other detector modules.
+
+You can eval arbitrary perl code with this, so don't do that if that's
+not what you want.
+
+# EMAILS USED
+
+This module includes a number of sample emails from various mailing
+lists. In all cases, mails are used with permission of the author, and
+must not be distributed separately from this archive. If you believe
+I may have accidentally used your email or content without permission,
+contact me, and if this turns out to be the case I will immediately remove
+it from the latest version of the archive.
+
+# BUGS
+
+- A lot of the code applies fairly simple regular expressions to email
+address to extract information. This may fall over for really weird
+email addresses, but I'm hoping no-one will use those for names of
+mailing lists.
+- The majordomo and smartlist recognisers don't have much to go on,
+and therefore are probably not as reliable as the other detectors.
+This is liable to be hard to fix.
+- Forwarding messages (for example using procmail) can sometimes break
+the `Sender: ` header information needed to recognise some list
+types.
+
+# AUTHORS
+
+See `AUTHORS` for the full list of copyright holders.
+
+- Michael Stevens - mstevens@mstevens.org.
+- Andy Turner - turner@mikomi.org.
+- Adam Lazur - adam@lazur.org.
+- Peter Oliver - p.d.oliver@mavit.freeserve.co.uk
+- Matthew Walker - matthew@walker.wattle.id.au
+- Tatsuhiko Miyagawa - miyagawa@bulknews.net
+- johnnnnnn - john@phaedrusdeinus.org
+- Mik Firestone - mik@racerx.homedns.org
+- Simon Cozens - simon@simon-cozens.org
+
+# SEE ALSO
+
+perl(1). The Mail::Audit::List module, which is a convenient way of using
+Mail::Audit and Mail::ListDetector together.
+
+# COPYRIGHT AND LICENSE
+
+This software is copyright (c) 2001-2010 by Michael Stevens and contributors.
+
+This is free software; you can redistribute it and/or modify it under
+the same terms as the Perl 5 programming language system itself.
+
+The full text of the license can be found in the
+`LICENSE` file included with this distribution.

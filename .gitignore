@@ -2,3 +2,14 @@ Debian_CPANTS.txt
 Makefile
 blib/
 pm_to_blib
+
+/.build/
+/Mail-ListDetector-*/
+/Mail-ListDetector-*.tar.gz
+/Makefile.PL
+/Makefile.old
+/MYMETA.*
+/META.json
+/META.yml
+/MANIFEST
+/MANIFEST.bak

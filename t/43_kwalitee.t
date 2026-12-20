@@ -3,9 +3,8 @@
 use strict;
 use Test::More;
 
-eval {
-	require Test::Kwalitee;
-	Test::Kwalitee->import();
-};
+plan skip_all => 'Distribution quality checks run under dzil test'
+    unless $ENV{AUTHOR_TESTING} || $ENV{RELEASE_TESTING};
 
-plan(skip_all => 'Test::Kwalitee not installed; skipping') if $@;
+require Test::Kwalitee;
+Test::Kwalitee->import();
